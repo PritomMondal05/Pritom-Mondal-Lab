@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import {
@@ -23,6 +23,15 @@ const FILTERS: { id: ProjectCategory; label: string }[] = [
 export function WorkArchiveClient() {
   const [filter, setFilter] = useState<ProjectCategory>("all");
   const railRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const cat = params.get("category");
+    if (cat === "uiux" || cat === "social" || cat === "event") {
+      const id = requestAnimationFrame(() => setFilter(cat));
+      return () => cancelAnimationFrame(id);
+    }
+  }, []);
 
   const featured = useMemo(
     () =>
