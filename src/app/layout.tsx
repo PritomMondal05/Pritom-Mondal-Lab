@@ -1,20 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "Website Clone",
-  description: "Pixel-perfect website clone",
+  title: "Pritom Mondal — UI/UX Designer, Web Developer & HCI Researcher",
+  description:
+    "Portfolio of Pritom Mondal — UI/UX & Visual Designer, Web Developer, and HCI Researcher based in Dhaka, Bangladesh. Founder of PGXR Studio.",
+  icons: {
+    icon: "/sites/pritom/pritom-logo.png",
+  },
 };
 
 export default function RootLayout({
@@ -23,11 +16,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className="h-full antialiased scroll-smooth">
+      <body data-theme="dark" className="min-h-full overflow-x-clip">
+        {children}
+      </body>
     </html>
   );
 }
