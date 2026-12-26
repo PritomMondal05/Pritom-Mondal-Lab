@@ -1,445 +1,121 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
 
 @font-face {
-  font-family: "FKGrotesk";
-  src: url("/sites/autopilot/fonts/FKGrotesk-Regular.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "Geist";
+  src: url("/fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 
-@theme inline {
-  --font-sans: "FKGrotesk", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-}
-
-/* ==========================================================================
-   Autopilot Exact Design Tokens (Extracted from launch.joinautopilot.com)
-   ========================================================================== */
 :root {
-  --font-primary: "FKGrotesk", ui-sans-serif, system-ui, sans-serif;
-
-  /* Core Colors */
-  --color-primary-light: #f1f2f3;
-  --color-primary-light-muted: color-mix(in srgb, #f1f2f3 60%, transparent);
-  --color-primary-light-subtle: color-mix(in srgb, #f1f2f3 40%, transparent);
-  --color-primary-dark: #0d0d0d;
-  --color-primary-dark-muted: color-mix(in srgb, #0d0d0d 60%, transparent);
-  --color-primary-dark-subtle: color-mix(in srgb, #0d0d0d 35%, transparent);
-
-  --color-surface-background: #fcfcfc;
-  --color-surface-light: color-mix(in srgb, #f1f2f3 10%, transparent);
-  --color-surface-light-subtle: color-mix(in srgb, #f1f2f3 4%, transparent);
-  --color-surface-dark: #1010100d;
-  --color-surface-dark-subtle: #10101008;
-
-  --color-stroke-light: #ffffff4d;
-  --color-stroke-light-subtle: #ffffff26;
-  --color-stroke-dark: #00000026;
-  --color-stroke-dark-subtle: #00000014;
-
-  --color-grey: #181818e6;
-  --color-grey-hover: #1f1f1fe6;
-  --color-hover-on-dark: #dcdde0;
-  --color-hover-on-light: #141414;
-  --color-green: #3cbe69;
-
-  --color-selection-bg: #dfe5f7;
-  --color-selection-fg: #0d0d0d;
-
-  /* Radii & Blur */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.625rem;
-  --radius-lg: 1.5625rem;
-  --blur-subtle: 0.25rem;
-  --blur-default: 1rem;
-  --blur-strong: 1.875rem;
-
-  /* Grid & Fluid Spacing */
-  --grid-margin: clamp(1rem, 0.745098rem + 1.04575vw, 2.5rem);
-  --spacing-fluid-default: clamp(4.5rem, 3.8rem + 2.6vw, 7.5rem);
-
-  /* Autopilot Exact Motion Curves */
-  --ease-custom: cubic-bezier(0.215, 0.61, 0.355, 1);
-  --ease-out-cubic: cubic-bezier(0.215, 0.61, 0.355, 1);
-  --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
-  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
-  --ease: cubic-bezier(0.5, 0, 0, 1);
-
-  /* Autopilot Exact Fluid Typography Scale */
-  --font-size-h1: clamp(3.5rem, 2.2rem + 5.6vw, 8.75rem);
-  --font-size-h2: clamp(2.5rem, 1.85rem + 2.6vw, 5rem);
-  --font-size-h3: clamp(1.75rem, 1.1rem + 2.4vw, 3.5rem);
-  --font-size-h4: clamp(1.375rem, 1.2rem + 0.65vw, 2rem);
-  --font-size-h5: clamp(1rem, 0.88rem + 0.48vw, 1.375rem);
-  --font-size-body-large: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
-  --font-size-body: clamp(0.875rem, 0.83rem + 0.19vw, 1rem);
-  --font-size-body-small: 0.875rem;
-  --font-size-body-xs: clamp(0.75rem, 0.725rem + 0.095vw, 0.8125rem);
-
-  /* Default dark tokens */
-  --color-bg: var(--color-primary-dark);
-  --color-fg: var(--color-primary-light);
-  --color-fg-muted: var(--color-primary-light-muted);
-  --color-fg-subtle: var(--color-primary-light-subtle);
-  --color-bg-elevated: var(--color-surface-light);
-  --color-bg-muted: var(--color-surface-light-subtle);
-  --color-border: var(--color-stroke-light);
-  --color-border-subtle: var(--color-stroke-light-subtle);
+  --font-geist: "Geist", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-size-xs: 14px;
+  --font-size-sm: 17px;
+  --font-size-md: clamp(17px, 1.6vw, 20px);
+  --font-size-lg: clamp(20px, 1.8vw, 24px);
+  --font-size-xl: clamp(24px, 2.2vw, 28px);
+  --font-size-2xl: clamp(36px, 5.5vw, 64px);
 }
 
-[data-theme="light"] {
-  color-scheme: light;
-  --color-bg: var(--color-surface-background);
-  --color-fg: var(--color-primary-dark);
-  --color-fg-muted: var(--color-primary-dark-muted);
-  --color-fg-subtle: var(--color-primary-dark-subtle);
-  --color-bg-elevated: var(--color-surface-dark);
-  --color-bg-muted: var(--color-surface-dark-subtle);
-  --color-border: var(--color-stroke-dark);
-  --color-border-subtle: var(--color-stroke-dark-subtle);
-  background-color: var(--color-bg);
-  color: var(--color-fg);
-}
-
-[data-theme="dark"] {
-  color-scheme: dark;
-  --color-bg: var(--color-primary-dark);
-  --color-fg: var(--color-primary-light);
-  --color-fg-muted: var(--color-primary-light-muted);
-  --color-fg-subtle: var(--color-primary-light-subtle);
-  --color-bg-elevated: var(--color-surface-light);
-  --color-bg-muted: var(--color-surface-light-subtle);
-  --color-border: var(--color-stroke-light);
-  --color-border-subtle: var(--color-stroke-light-subtle);
-  background-color: var(--color-bg);
-  color: var(--color-fg);
-}
-
-::selection {
-  background-color: var(--color-selection-bg);
-  color: var(--color-selection-fg);
-}
-
-html,
-body {
-  font-family: var(--font-primary);
-  font-weight: 400;
-  background-color: var(--color-primary-dark);
-  color: var(--color-primary-light);
+html {
+  font-family: var(--font-geist);
+  background-color: #ffffff;
+  color: #111111;
+  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* ==========================================================================
-   Typography Classes (Autopilot Fluid Scale)
-   ========================================================================== */
-.ap-h1 {
-  font-size: var(--font-size-h1);
-  line-height: 0.96;
-  letter-spacing: -0.06em;
-  font-weight: 400;
+body {
+  background-color: #ffffff;
+  color: #111111;
 }
 
-.ap-h2 {
-  font-size: var(--font-size-h2);
-  line-height: 1.02;
-  letter-spacing: -0.05em;
-  font-weight: 400;
+::selection {
+  background-color: #111111;
+  color: #ffffff;
 }
 
-.ap-h3 {
-  font-size: var(--font-size-h3);
-  line-height: 1.08;
-  letter-spacing: -0.05em;
-  font-weight: 400;
-}
-
-.ap-h3-tight {
-  font-size: var(--font-size-h3);
-  line-height: 1.02;
-  letter-spacing: -0.05em;
-  font-weight: 400;
-}
-
-.ap-h4 {
-  font-size: var(--font-size-h4);
-  line-height: 1.12;
-  letter-spacing: -0.04em;
-  font-weight: 400;
-}
-
-.ap-h5 {
-  font-size: var(--font-size-h5);
-  line-height: 1.24;
-  letter-spacing: -0.02em;
-  font-weight: 400;
-}
-
-.ap-body-lg {
-  font-size: var(--font-size-body-large);
-  line-height: 1.3;
-  letter-spacing: -0.02em;
-  font-weight: 400;
-}
-
-.ap-body {
-  font-size: var(--font-size-body);
+/* Arturo Spatino exact custom type scale classes */
+.as-xs {
+  font-size: var(--font-size-xs);
   line-height: 1.4;
-  letter-spacing: -0.01em;
-  font-weight: 400;
 }
 
-.ap-body-sm {
-  font-size: var(--font-size-body-small);
-  line-height: 1.35;
-  letter-spacing: -0.01em;
-  font-weight: 400;
+.as-sm {
+  font-size: var(--font-size-sm);
+  line-height: 1.45;
 }
 
-.ap-body-xs {
-  font-size: var(--font-size-body-xs);
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  font-weight: 400;
+.as-md {
+  font-size: var(--font-size-md);
+  line-height: 1.55;
 }
 
-.ap-container {
-  width: 100%;
-  padding-inline: var(--grid-margin);
-  margin-inline: auto;
+.as-lg {
+  font-size: var(--font-size-lg);
+  line-height: 36.4px;
+  letter-spacing: -0.64px;
 }
 
-/* ==========================================================================
-   Signature Autopilot Visual Motifs
-   ========================================================================== */
-
-/* 1. Iridescent Masked Gradient Border */
-.ap-iridescent {
-  position: relative;
+.as-xl {
+  font-size: var(--font-size-xl);
+  line-height: 1.25;
+  letter-spacing: -0.5px;
 }
 
-.ap-iridescent::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--iridescent-color, var(--color-fg)) 18%, transparent) 8.51%,
-    color-mix(in srgb, var(--iridescent-color, var(--color-fg)) 2%, transparent) 31.38%,
-    color-mix(in srgb, var(--iridescent-color, var(--color-fg)) 12%, transparent) 54.25%,
-    color-mix(in srgb, var(--iridescent-color, var(--color-fg)) 2%, transparent) 77.13%,
-    color-mix(in srgb, var(--iridescent-color, var(--color-fg)) 18%, transparent) 100%
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
+.as-2xl {
+  font-size: var(--font-size-2xl);
+  line-height: 1.04;
+  letter-spacing: -2px;
 }
 
-/* 2. Progressive 4-Layer Top Backdrop Blur Curtain */
-.ap-top-blur {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 6.25rem;
-  pointer-events: none;
-  z-index: 40;
+@media (min-width: 768px) {
+  .as-2xl {
+    letter-spacing: -2.56px;
+  }
 }
 
-.ap-top-blur > span {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  backdrop-filter: blur(var(--blur, 0px));
-  -webkit-backdrop-filter: blur(var(--blur, 0px));
-  mask-image: linear-gradient(
-    to bottom,
-    #000 var(--start),
-    #000 calc(var(--start) + 25%),
-    transparent calc(var(--start) + 55%)
-  );
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 var(--start),
-    #000 calc(var(--start) + 25%),
-    transparent calc(var(--start) + 55%)
-  );
-}
-
-.ap-top-blur > span:nth-child(1) { --start: 0%; --blur: 8px; }
-.ap-top-blur > span:nth-child(2) { --start: 15%; --blur: 4px; }
-.ap-top-blur > span:nth-child(3) { --start: 35%; --blur: 2px; }
-.ap-top-blur > span:nth-child(4) { --start: 55%; --blur: 0.8px; }
-
-/* 3. Tilted Blurred Orbital Ellipse (Autopilot Hero & Preloader Signature) */
-.ap-orbital-ellipse {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  container-type: size;
-}
-
-.ap-orbital-ellipse::before {
-  content: "";
-  position: absolute;
-  top: 54%;
-  left: 51%;
-  width: min(1480px, 118cqw);
-  height: min(1080px, 92cqh);
-  border-radius: 50%;
-  border: clamp(22px, 2.6vw, 38px) solid color-mix(in srgb, #f1f2f3 9%, transparent);
-  transform: translate(-50%, -50%) rotate(31deg);
-  filter: blur(clamp(32px, 3.4vw, 50px));
-  animation: orbital-breathe 14s ease-in-out infinite alternate;
-}
-
-@keyframes orbital-breathe {
+/* Character & Fade-Up Reveal Keyframes */
+@keyframes as-char-in {
   0% {
-    transform: translate(-50%, -50%) rotate(29deg) scale(0.98);
-    opacity: 0.78;
-  }
-  100% {
-    transform: translate(-50%, -50%) rotate(33deg) scale(1.03);
-    opacity: 1;
-  }
-}
-
-/* 4. Infinite Edge-Masked Marquee */
-.ap-marquee-mask {
-  mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
-}
-
-@keyframes ap-stocks-marquee {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.ap-marquee-track {
-  display: flex;
-  width: max-content;
-  animation: ap-stocks-marquee 32s linear infinite;
-  will-change: transform;
-}
-
-.ap-marquee-track:hover {
-  animation-play-state: paused;
-}
-
-/* 5. Split-Text Blur & Clip Reveal Animations */
-@keyframes ap-split-fade-reveal {
-  0% {
-    transform: translateY(110%);
     opacity: 0;
-    filter: blur(0.45rem);
-  }
-  25% {
-    opacity: 0.55;
-    filter: blur(0.35rem);
+    transform: translateY(18px);
   }
   100% {
-    transform: translateY(0%);
     opacity: 1;
-    filter: blur(0);
+    transform: translateY(0);
   }
 }
 
-.ap-split-word {
+.as-char {
   display: inline-block;
   opacity: 0;
-  transform: translateY(110%);
-  filter: blur(0.45rem);
-  will-change: transform, opacity, filter;
+  transform: translateY(18px);
+  animation: as-char-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
 }
 
-.ap-split-word.is-visible {
-  animation: ap-split-fade-reveal 0.9s var(--ease-out-expo) forwards;
-}
-
-/* 6. Rolling Text Button Hover (Autopilot data-split-roll) */
-.ap-roll-text {
-  position: relative;
-  display: inline-flex;
-  overflow: hidden;
-  line-height: 1.15;
-}
-
-.ap-roll-text-primary,
-.ap-roll-text-clone {
-  display: inline-block;
-  transition: transform 0.52s var(--ease-out-expo), filter 0.4s var(--ease-out-expo);
-}
-
-.ap-roll-text-clone {
-  position: absolute;
-  inset: 0;
-  transform: translateY(120%);
-  filter: blur(3px);
-}
-
-.group:hover .ap-roll-text-primary,
-.ap-roll-trigger:hover .ap-roll-text-primary {
-  transform: translateY(-120%);
-  filter: blur(3px);
-}
-
-.group:hover .ap-roll-text-clone,
-.ap-roll-trigger:hover .ap-roll-text-clone {
-  transform: translateY(0%);
-  filter: blur(0px);
-}
-
-/* 7. Eyebrow Pill Slide-Up Reveal */
-.ap-eyebrow-reveal {
-  transform: translateY(125%);
+.as-fade-up {
   opacity: 0;
-  transition: transform 0.85s var(--ease-out-expo), opacity 0.65s var(--ease-out-expo);
+  transform: translateY(18px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
 }
 
-.ap-eyebrow-reveal.is-visible {
-  transform: translateY(0%);
+.as-fade-up.is-visible {
   opacity: 1;
+  transform: translateY(0);
 }
 
-/* 8. Smooth Accordion Expand */
-.ap-accordion-panel {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.45s var(--ease-out-expo);
-}
-
-.ap-accordion-panel[data-open="true"] {
-  grid-template-rows: 1fr;
-}
-
-.ap-accordion-inner {
-  overflow: hidden;
-}
-
-/* Reduced motion safety */
 @media (prefers-reduced-motion: reduce) {
-  .ap-marquee-track,
-  .ap-orbital-ellipse::before {
-    animation: none !important;
-  }
-  .ap-split-word,
-  .ap-eyebrow-reveal {
+  .as-char,
+  .as-fade-up {
     opacity: 1 !important;
     transform: none !important;
-    filter: none !important;
     animation: none !important;
+    transition: none !important;
   }
 }
