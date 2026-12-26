@@ -70,7 +70,7 @@ export function SiteFooter() {
               Resume PDF ↗
             </a>
             <p className="text-gray-500">
-              © 2026 Pritom Mondal · PGXR Studio · Dhaka, BD
+              © 2026 Pritom Mondal · Dhaka, BD
             </p>
           </div>
         </div>

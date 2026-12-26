@@ -4,9 +4,9 @@ import { SiteHeader } from "@/components/portfolio/SiteHeader";
 import { SiteFooter } from "@/components/portfolio/SiteFooter";
 
 export const metadata: Metadata = {
-  title: "Pritom Mondal — UI/UX & Product Designer",
+  title: "Pritom Mondal | UI/UX & Product Designer",
   description:
-    "Pritom Mondal — UI/UX Designer, Web Developer, and HCI Researcher based in Dhaka, Bangladesh. Founder of PGXR Studio.",
+    "Pritom Mondal is a UI/UX Designer, Web Developer, and HCI Researcher based in Dhaka, Bangladesh, and Founder of PGXR Studio.",
   icons: {
     icon: "/sites/pritom/pritom-logo.png",
   },

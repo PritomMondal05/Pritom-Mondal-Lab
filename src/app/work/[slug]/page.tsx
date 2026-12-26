@@ -33,6 +33,13 @@ export async function generateMetadata({
   };
 }
 
+const LIVE_PROJECT_URLS: Partial<Record<string, string>> = {
+  "project-uiux-fundbridge": "https://fundbridge470.vercel.app/",
+  "project-uiux-alumnet": "https://alumnet-client.vercel.app/",
+  "project-uiux-eventverse": "https://bracu-eventverse.vercel.app/",
+  "project-uiux-connectcare": "https://github.com/PritomMondal05/ConnectCare",
+};
+
 export default async function WorkDetailPage({ params }: WorkDetailProps) {
   const { slug } = await params;
   const data = getCaseStudyBySlug(slug);
@@ -87,6 +94,19 @@ export default async function WorkDetailPage({ params }: WorkDetailProps) {
                   {project.tools.join(", ")}
                 </p>
               </div>
+              {LIVE_PROJECT_URLS[project.id] && (
+                <div>
+                  <p className="as-xs text-gray-400 mb-1">Link</p>
+                  <a
+                    href={LIVE_PROJECT_URLS[project.id]}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="as-sm text-[#111111] underline underline-offset-4 hover:text-gray-500 transition-colors"
+                  >
+                    Visit site ↗
+                  </a>
+                </div>
+              )}
             </div>
           </div>
         </div>

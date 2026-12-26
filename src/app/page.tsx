@@ -5,6 +5,10 @@ import { PORTFOLIO_PROJECTS, SOCIAL_LINKS } from "@/data/portfolio";
 import { getProjectSlug } from "@/data/caseStudies";
 import { FadeUp, SplitHeadline } from "@/components/portfolio/Motion";
 import { ExplorationsTile } from "@/components/portfolio/ExplorationsTile";
+import {
+  FeaturedShowcaseBanner,
+  FeaturedSlide,
+} from "@/components/portfolio/FeaturedShowcaseBanner";
 
 const SERVICES = [
   {
@@ -41,20 +45,29 @@ const SERVICES = [
   },
 ] as const;
 
-const COLLABORATORS = [
-  "Graphland",
-  "PGXR Studio",
-  "BRAC University Computer Club",
-  "CNCF Bangladesh",
-  "NASA Space Apps BD",
-  "Octobrain",
-  "BASIS BRACU",
-] as const;
-
 export default function HomePage() {
-  const featured =
-    PORTFOLIO_PROJECTS.find((p) => p.id === "project-uiux-fundbridge") ??
-    PORTFOLIO_PROJECTS[0];
+  const featuredIds = [
+    "project-uiux-fundbridge",
+    "project-uiux-alumnet",
+    "project-uiux-graphland",
+    "project-event-cndb2026",
+    "project-event-nasa2024",
+    "project-uiux-banik",
+    "project-uiux-connectcare",
+    "project-uiux-eventverse",
+  ];
+
+  const featuredSlides: FeaturedSlide[] = featuredIds
+    .map((id) => PORTFOLIO_PROJECTS.find((p) => p.id === id))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p))
+    .map((p) => ({
+      id: p.id,
+      slug: getProjectSlug(p.id),
+      title: p.title,
+      subtitle: `Featured case study · ${p.categoryLabel} · ${p.year}`,
+      cover: p.cover,
+    }));
+
   const workCard1 =
     PORTFOLIO_PROJECTS.find((p) => p.id === "project-uiux-alumnet") ??
     PORTFOLIO_PROJECTS[1];
@@ -97,11 +110,11 @@ export default function HomePage() {
             <SplitHeadline
               className="md:max-w-[520px]"
               segments={[
-                { text: "Designer " },
-                { text: "crafting digital experiences from ", muted: true },
-                { text: "UI/UX " },
-                { text: "to ", muted: true },
-                { text: "brand systems" },
+                { text: "Visual & product designer " },
+                { text: "building clear ", muted: true },
+                { text: "brands " },
+                { text: "and ", muted: true },
+                { text: "web experiences" },
                 { text: ".", muted: true },
               ]}
             />
@@ -109,7 +122,7 @@ export default function HomePage() {
             <FadeUp delayMs={180}>
               <p className="as-md md:max-w-[500px] leading-relaxed text-gray-400">
                 UI/UX Designer, Web Developer, and HCI Researcher based in
-                Dhaka, Bangladesh — Founder of PGXR Studio, helping startups and
+                Dhaka, Bangladesh. Founder of PGXR Studio, helping startups and
                 communities build clear, human-centered digital products.
               </p>
             </FadeUp>
@@ -117,11 +130,11 @@ export default function HomePage() {
 
           {/* Right: Clean Rounded Portrait Visual */}
           <FadeUp delayMs={120} className="h-full">
-            <div className="relative w-full aspect-[4/5] md:aspect-auto md:h-full md:min-h-[520px] rounded-lg overflow-hidden bg-gray-100">
+            <div className="relative w-full aspect-square md:aspect-auto md:h-full md:min-h-[500px] rounded-lg overflow-hidden bg-[#f5f6f8]">
               <img
-                src={SOCIAL_LINKS.portrait}
+                src={SOCIAL_LINKS.heroImage}
                 alt="Pritom Mondal — UI/UX & Product Designer"
-                className="w-full h-full object-cover object-top"
+                className="w-full h-full object-cover object-center"
               />
             </div>
           </FadeUp>
@@ -129,42 +142,12 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================
-          SECTION 2: FEATURED CASE STUDY BANNER (Exact Lume banner layout)
+          SECTION 2: DYNAMIC FEATURED CASE STUDY SHOWCASE BANNER
           ================================================================ */}
       <section className="px-4 pt-2 pb-16 md:pb-24">
         <div className="max-w-5xl mx-auto">
           <FadeUp>
-            <Link
-              href={`/work/${getProjectSlug(featured.id)}`}
-              className="block group"
-            >
-              <div className="relative w-full aspect-[16/10] md:aspect-[16/9] rounded-lg overflow-hidden bg-gray-100">
-                <img
-                  src={featured.cover}
-                  alt={featured.title}
-                  className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
-                />
-                <div className="hidden md:flex absolute inset-x-0 bottom-0 items-end justify-between gap-4 p-6 bg-gradient-to-t from-black/65 via-black/20 to-transparent text-white [text-shadow:0_1px_12px_rgba(0,0,0,.55)]">
-                  <div>
-                    <p className="as-md font-medium">{featured.title}</p>
-                    <p className="as-sm text-white/80 mt-0.5">
-                      Featured case study · Fintech Web Portal
-                    </p>
-                  </div>
-                  <span className="as-sm text-white/85 transition-colors group-hover:text-white">
-                    View case study →
-                  </span>
-                </div>
-              </div>
-              <div className="md:hidden mt-3">
-                <p className="as-sm font-medium text-[#111111]">
-                  {featured.title}
-                </p>
-                <p className="as-xs text-gray-400 mt-0.5">
-                  Featured case study · Fintech Web Portal
-                </p>
-              </div>
-            </Link>
+            <FeaturedShowcaseBanner slides={featuredSlides} />
           </FadeUp>
         </div>
       </section>
@@ -180,12 +163,13 @@ export default function HomePage() {
           <FadeUp>
             <div>
               <p className="as-md leading-relaxed text-gray-500">
-                I&apos;m Pritom Mondal, a UI/UX designer, web developer, and
-                Human-Computer Interaction researcher based in Dhaka,
-                Bangladesh. With a B.Sc. in Computer Science &amp; Engineering
-                from BRAC University, I&apos;ve delivered 20+ products and
-                campaigns across PGXR Studio, Graphland, BUCC, CNCF Bangladesh,
-                and NASA Space Apps.
+                I&apos;m Pritom Mondal, a UI/UX designer, graphic designer, web
+                developer, and Human-Computer Interaction researcher based in
+                Dhaka, Bangladesh. Currently a full-time Graphic Designer at
+                AdPlay Technology and Computer Science student at BRAC
+                University, I also run PGXR Studio and have designed for
+                Graphland, Octobrain, Store To You, BUCC, Cloud Native Days
+                Bangladesh, and NASA Space Apps.
               </p>
               <Link
                 href="/about"
@@ -248,15 +232,15 @@ export default function HomePage() {
               </p>
               <div>
                 <p className="as-sm leading-relaxed text-gray-500">
-                  A selection of 20 projects across product interfaces, web
-                  portals, event branding, and social campaigns — built for
-                  teams and communities that care about craft.
+                  A selection of 19 projects across product interfaces, web
+                  portals, event branding, and social campaigns, built for teams
+                  and communities that care about craft.
                 </p>
                 <Link
                   href="/work"
                   className="inline-block mt-4 as-sm underline underline-offset-4 text-gray-400 hover:text-[#111111] transition-colors"
                 >
-                  View all 20 projects
+                  View all 19 projects
                 </Link>
               </div>
             </div>
@@ -306,26 +290,6 @@ export default function HomePage() {
 
               {/* Column 3: Arturo Signature 2×2 Explorations Lightbox Tile */}
               <ExplorationsTile items={explorationItems} />
-            </div>
-          </FadeUp>
-        </div>
-      </section>
-
-      {/* ================================================================
-          SECTION 6: COLLABORATIONS & COMMUNITIES STRIP
-          ================================================================ */}
-      <section className="px-4 py-12 md:py-16 border-t border-gray-100">
-        <div className="max-w-5xl mx-auto">
-          <FadeUp>
-            <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
-              {COLLABORATORS.map((brand) => (
-                <span
-                  key={brand}
-                  className="as-sm font-medium tracking-[-0.02em] text-gray-400 hover:text-[#111111] transition-colors"
-                >
-                  {brand}
-                </span>
-              ))}
             </div>
           </FadeUp>
         </div>

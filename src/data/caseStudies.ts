@@ -55,7 +55,6 @@ const SLUG_MAP: Record<string, string> = {
   "project-uiux-pocketninja": "pocket-ninja",
   "project-uiux-eventverse": "bracu-eventverse",
   "project-uiux-connectcare": "connectcare",
-  "project-uiux-personalweb": "personal-website",
   "project-uiux-alumnet": "alumnet",
   "project-social-bucc": "bucc-social",
   "project-social-graphland": "graphland-brand",
@@ -101,7 +100,7 @@ const CUSTOM_OVERRIDES: Partial<Record<string, CustomMeta>> = {
     contextHeadline: "Student founders rarely fail on ideas. They stall on",
     contextEmphasis: "trust and capital visibility.",
     contextBody:
-      "FundBridge connects student entrepreneurs and angel investors through milestone-driven crowdfunding. Both founders and investors needed an interface that turns opaque capital commitments into transparent, high-trust dashboards—without drowning newcomers in institutional clutter.",
+      "FundBridge connects student entrepreneurs and angel investors through milestone-driven crowdfunding. Both founders and investors needed an interface that turns opaque capital commitments into transparent, high-trust dashboards without drowning newcomers in institutional clutter.",
     fourPillars: [
       "Capital transparency",
       "Milestone trust",
@@ -171,7 +170,7 @@ const CUSTOM_OVERRIDES: Partial<Record<string, CustomMeta>> = {
     contextHeadline: "Graduation shouldn't scatter a campus network. It needs a",
     contextEmphasis: "living community hub.",
     contextBody:
-      "Alumnet was conceived to bridge university graduates, current students, and career mentors inside one unified web ecosystem. The challenge was balancing four distinct modules—onboarding, jobs, events, and real-time chat—under one calm, instantly learnable navigation grammar.",
+      "Alumnet was conceived to bridge university graduates, current students, and career mentors inside one unified web ecosystem. The challenge was balancing four distinct modules (onboarding, jobs, events, and real-time chat) under one calm, instantly learnable navigation grammar.",
     fourPillars: [
       "Verified identity",
       "Career momentum",
@@ -241,7 +240,7 @@ const CUSTOM_OVERRIDES: Partial<Record<string, CustomMeta>> = {
     contextHeadline: "A national cloud conference speaks to engineers, sponsors, and",
     contextEmphasis: "an entire tech ecosystem.",
     contextBody:
-      "Cloud Native Days Bangladesh 2026 is the country's flagship CNCF and DevOps gathering. Every touchpoint—from Call for Speakers and sponsor tiers to workshop timelines and auditorium stage banners—needed one unmistakable architectural grid that felt unmistakably technical yet energetic.",
+      "Cloud Native Days Bangladesh 2026 is the country's flagship CNCF and DevOps gathering. Every touchpoint, from Call for Speakers and sponsor tiers to workshop timelines and auditorium stage banners, needed one architectural grid that felt technical yet energetic.",
     fourPillars: [
       "Cloud-native precision",
       "Modular templates",
@@ -381,7 +380,7 @@ const CUSTOM_OVERRIDES: Partial<Record<string, CustomMeta>> = {
     contextHeadline: "Scaling a flagship developer conference takes",
     contextEmphasis: "a system that moves fast.",
     contextBody:
-      "Kubernetes Community Days Dhaka 2024 required an end-to-end visual engine covering keynote speakers, panel discussions, multi-tier sponsors, workshops, countdowns, cultural greetings, and sold-out announcements—all keeping unmistakable CNCF polish across 36+ deliverables.",
+      "Kubernetes Community Days Dhaka 2024 required an end-to-end visual engine covering keynote speakers, panel discussions, multi-tier sponsors, workshops, countdowns, cultural greetings, and sold-out announcements, keeping consistent CNCF polish across 36+ deliverables.",
     fourPillars: [
       "Modular speaker grid",
       "Tiered sponsor clarity",
@@ -451,7 +450,7 @@ const CUSTOM_OVERRIDES: Partial<Record<string, CustomMeta>> = {
     contextHeadline: "Leading a 100+ member creative wing meant turning every campus moment into",
     contextEmphasis: "one cohesive voice.",
     contextBody:
-      "As Director of Creative at BRAC University Computer Club (2024–2026), I directed visual campaigns across recruitment seasons, club fairs, Convolution tech fest, technical seminars, esports tournaments, and national cultural tributes—reaching over 1,000+ students per program.",
+      "As Director of Creative at BRAC University Computer Club (2024–2026), I directed visual campaigns across recruitment seasons, club fairs, Convolution tech fest, technical seminars, esports tournaments, and national cultural tributes, reaching over 1,000+ students per program.",
     fourPillars: [
       "Student-first energy",
       "Creative direction",
@@ -596,7 +595,7 @@ function buildCategoryDefaults(project: PortfolioProject): CustomMeta {
       ],
       contextHeadline: "Unifying speakers, sponsors, and attendees under",
       contextEmphasis: "one unmistakable event identity.",
-      contextBody: `${project.intro.replace(/\n/g, " ")} Every deliverable—from wide stage banners to square speaker cards—shares one disciplined grid and typographic cadence so the entire conference feels cohesive online and on-site.`,
+      contextBody: `${project.intro.replace(/\n/g, " ")} Every deliverable, from wide stage banners to square speaker cards, shares one disciplined grid and typographic cadence so the entire conference feels cohesive online and on-site.`,
       fourPillars: [
         "Stage legibility",
         "Modular templates",
@@ -665,7 +664,7 @@ function buildCategoryDefaults(project: PortfolioProject): CustomMeta {
       "Event & Speaker Posters",
       "Brand & Print Mockups",
     ],
-    contextHeadline: "Stopping the scroll requires more than graphics—it takes",
+    contextHeadline: "Stopping the scroll requires more than graphics. It takes",
     contextEmphasis: "a recognizable visual rhythm.",
     contextBody: `${project.intro.replace(/\n/g, " ")} Each asset in this series was built with strong focal hierarchy, intentional typography, and repeatable brand cues so every post strengthens recognition across the entire campaign.`,
     fourPillars: [
@@ -782,7 +781,7 @@ export function getCaseStudyBySlug(
     paletteHeadline: "Color built for clarity, contrast, and",
     paletteEmphasis: "instant recognition.",
     paletteBody:
-      "Each color plays a strict functional role—from high-contrast ink and clean canvas grounds to a single purposeful accent—with a full 5-step tint ruler so surfaces, borders, and highlights stay harmonious.",
+      "Each color plays a strict functional role, from high-contrast ink and clean canvas grounds to a single purposeful accent, with a full 5-step tint ruler so surfaces, borders, and highlights stay harmonious.",
     palette: meta.palette,
     typeHeadline: "Hierarchy that reads fast at",
     typeEmphasis: "every scale.",
@@ -815,7 +814,7 @@ export function getCaseStudyBySlug(
     rulesHeadline: "Guardrails that keep the system",
     rulesEmphasis: "sharp at scale.",
     rulesBody:
-      "Knowing what to protect—and what to avoid—keeps the work consistent long after handoff. Every decision followed clear visual guardrails.",
+      "Knowing what to protect and what to avoid keeps the work consistent long after handoff. Every decision followed clear visual guardrails.",
     dos: isUi
       ? [
           "Maintain generous breathing room around primary conversion CTAs and tables.",
@@ -834,7 +833,7 @@ export function getCaseStudyBySlug(
           "Don't stack competing primary accents in the same viewport fold.",
           "Don't break the 8px spacing rhythm or overcrowd card metadata rows.",
           "Don't stretch aspect ratios or crop interface previews without focal framing.",
-          "Don't ship unverified states—always design hover, focus, and empty states.",
+          "Don't ship unverified states. Always design hover, focus, and empty states.",
         ]
       : [
           "Don't place low-contrast typography directly over busy photography without a scrim.",

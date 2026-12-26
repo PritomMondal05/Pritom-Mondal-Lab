@@ -236,36 +236,6 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     ]
   },
   {
-    "id": "project-uiux-personalweb",
-    "title": "My Personal Website",
-    "shortTitle": "MY PERSONAL WEBSITE",
-    "category": "uiux",
-    "categoryLabel": "UI/UX",
-    "year": "2026",
-    "isWide": true,
-    "cover": "/sites/pritom/works/UI%20Design/My%20Personal%20Website/SIMPLE%20BUT%20GORGEOUS%20PORTFOLIO%20WEBSITE.webp",
-    "intro": "Personal portfolio website design built to showcase UI/UX design projects, HCI research, and creative web development work.\nCrafted with a minimal token-driven design system, clean ash color palette, and frictionless navigation across case studies and contact channels.",
-    "tools": [
-      "Figma",
-      "Adobe Illustrator",
-      "Adobe Photoshop"
-    ],
-    "imageCount": 1,
-    "sections": [
-      {
-        "title": "Full Website Landing Page View",
-        "description": "Full-scroll minimal portfolio website design incorporating responsive grid systems, clean typography hierarchy, and case studies.",
-        "layout": "grid-1-wide",
-        "images": [
-          {
-            "url": "/sites/pritom/works/UI%20Design/My%20Personal%20Website/SIMPLE%20BUT%20GORGEOUS%20PORTFOLIO%20WEBSITE.webp",
-            "name": "Personal Portfolio - Full Website View"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "id": "project-uiux-alumnet",
     "title": "Alumnet - Community Ecosystem",
     "shortTitle": "ALUMNET - COMMUNITY",
@@ -1183,7 +1153,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     "categoryLabel": "Event Branding",
     "year": "2026",
     "isWide": false,
-    "cover": "/sites/pritom/works/Event%20Branding/Cloud%20Native%20Days%20Bangladesh%202026/Socials/CNDB26%20Call%20for%20speaker%201.webp",
+    "cover": "/sites/pritom/thumbnails/cloud-native-days-2026.webp",
     "intro": "Cloud Native Days Bangladesh 2026 is the premier cloud-native and DevOps event identity in Bangladesh.\nDesigned key visual identities, stage backdrops, speaker announcement systems, workshop schedules, and sponsor tier banners to build a cohesive national tech conference presence.",
     "tools": [
       "Figma",
@@ -1307,7 +1277,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     "categoryLabel": "Event Branding",
     "year": "2024",
     "isWide": true,
-    "cover": "/sites/pritom/works/Event%20Branding/Kubernetes%20Community%20Days%20Dhaka%202024%20Branding/KCD%20BRANDING%20DRAFT%2001%201.webp",
+    "cover": "/sites/pritom/thumbnails/kcd-dhaka-2024.webp",
     "intro": "Official event visual identity designed for CNCF Kubernetes Community Days (KCD) Dhaka 2024.\nFeaturing keynote speaker post templates, panel session graphics, sponsor appreciation cards, ticket sold out banners, and regional event collateral.",
     "tools": [
       "Figma",
@@ -1484,7 +1454,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     "categoryLabel": "Event Branding",
     "year": "2024",
     "isWide": false,
-    "cover": "/sites/pritom/works/Event%20Branding/Kubernetes%20Community%20Days%20Chattogram%202024%20Branding/KCD%20CTG%202024%20ALL%20Speaker%201.webp",
+    "cover": "/sites/pritom/thumbnails/kcd-chattogram-2024.webp",
     "intro": "Dedicated event branding identity created for CNCF Kubernetes Community Days (KCD) Chattogram 2024 regional edition.\nFeaturing custom keynote speaker templates, panel discussion posters, regional sponsor highlights, and event schedule banners tailored for Chattogram cloud enthusiasts.",
     "tools": [
       "Figma",
@@ -1724,6 +1694,15 @@ export const IMPACT_STATS = [
 
 export const EXPERIENCE_HONORS = [
   {
+    name: "AdPlay Technology,",
+    role: "Graphic Designer · Full-time",
+    period: "Nov 2026 – Present",
+    summary:
+      "Designing digital campaign visuals, brand creatives, and high-impact marketing assets full-time at AdPlay Technology.",
+    previewImage: "/sites/pritom/works/UI%20Design/Graphland/LANDING.webp",
+    tag: "Full-time · Current",
+  },
+  {
     name: "Graphland,",
     role: "UI/UX Designer",
     period: "Dec 2025 – Jun 2026 · Remote",
@@ -1812,5 +1791,7 @@ export const SOCIAL_LINKS = {
   twitter: "https://twitter.com/pritommondal",
   resume: "/sites/pritom/Pritom-Mondal-Resume.pdf",
   portrait: "/sites/pritom/pritom-portrait.webp",
+  heroImage: "/sites/pritom/hero-page.webp",
+  aboutHero: "/sites/pritom/about-hero.webp",
   logo: "/sites/pritom/pritom-logo.png",
 } as const;
