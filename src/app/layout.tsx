@@ -8,7 +8,9 @@ export const metadata: Metadata = {
   description:
     "Pritom Mondal is a UI/UX Designer, Web Developer, and HCI Researcher based in Dhaka, Bangladesh, and Founder of PGXR Studio.",
   icons: {
-    icon: "/sites/pritom/pritom-logo.png",
+    icon: "/sites/pritom/navicon.png",
+    shortcut: "/sites/pritom/navicon.png",
+    apple: "/sites/pritom/navicon.png",
   },
 };
 
