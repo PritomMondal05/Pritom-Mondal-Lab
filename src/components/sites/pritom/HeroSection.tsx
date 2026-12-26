@@ -1,101 +1,299 @@
 "use client";
 
-import React, { useState } from "react";
-import { ArrowDownRight } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import {
-  MARQUEE_CRAFT_TAGS,
+  ArrowUpRight,
+  Box,
+  Code2,
+  Pause,
+  Play,
+  Sparkles,
+} from "lucide-react";
+import {
   PORTFOLIO_PROJECTS,
   PortfolioProject,
   SOCIAL_LINKS,
 } from "@/data/portfolio";
-import { RollButton, SplitReveal } from "./MotionPrimitives";
+import { getProjectSlug } from "@/data/caseStudies";
+import {
+  SlotKineticCanvas,
+  WellspinGalaxyCanvas,
+} from "./WellspinGalaxyCanvas";
+import { RollButton } from "./MotionPrimitives";
+import { cn } from "@/lib/utils";
 
 interface HeroSectionProps {
   onSelectProject: (project: PortfolioProject) => void;
 }
 
+function FigmaMark({
+  className,
+  style,
+}: {
+  className?: string;
+  style?: React.CSSProperties;
+}) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.7}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      style={style}
+      aria-hidden="true"
+    >
+      <path d="M9 3h3v6H9a3 3 0 0 1 0-6Z" />
+      <path d="M12 3h3a3 3 0 0 1 0 6h-3V3Z" />
+      <path d="M9 9h3v6H9a3 3 0 0 1 0-6Z" />
+      <path d="M9 15h3v3a3 3 0 1 1-3-3Z" />
+      <circle cx="15" cy="12" r="3" />
+    </svg>
+  );
+}
+
+const CRAFT_SLOTS = [
+  { id: "figma", label: "UI/UX & Systems", icon: FigmaMark, tint: "#3cbe69" },
+  { id: "code", label: "React & Next.js", icon: Code2, tint: "#60a5fa" },
+  { id: "3d", label: "Three.js & Blender", icon: Box, tint: "#c084fc" },
+  { id: "brand", label: "PGXR Direction", icon: Sparkles, tint: "#f59e0b" },
+] as const;
+
+const SHOWREEL_IDS = [
+  "project-uiux-fundbridge",
+  "project-uiux-alumnet",
+  "project-event-cndb2026",
+  "project-event-nasa2024",
+  "project-uiux-graphland",
+] as const;
+
 export function HeroSection({ onSelectProject }: HeroSectionProps) {
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [pointer, setPointer] = useState({ x: 0, y: 0 });
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [slotIndex, setSlotIndex] = useState(0);
+  const [hoveredProject, setHoveredProject] = useState<PortfolioProject | null>(
+    null
+  );
+  const [reelIndex, setReelIndex] = useState(0);
+  const [reelPlaying, setReelPlaying] = useState(true);
 
-  const showcaseProjects = [
-    PORTFOLIO_PROJECTS.find((p) => p.id === "project-uiux-fundbridge"),
-    PORTFOLIO_PROJECTS.find((p) => p.id === "project-uiux-alumnet"),
-    PORTFOLIO_PROJECTS.find((p) => p.id === "project-event-cndb2026"),
-  ].filter((p): p is PortfolioProject => Boolean(p));
+  const reelProjects = SHOWREEL_IDS.map((id) =>
+    PORTFOLIO_PROJECTS.find((p) => p.id === id)
+  ).filter((p): p is PortfolioProject => Boolean(p));
 
-  const handlePointerMove = (e: React.MouseEvent<HTMLElement>) => {
+  const activeReel = reelProjects[reelIndex] ?? PORTFOLIO_PROJECTS[0];
+
+  // Auto-cycle Slot 2 craft emblem (Wellspin OpenAI / Grok / Claude slot homage)
+  useEffect(() => {
+    const id = setInterval(() => {
+      setSlotIndex((prev) => (prev + 1) % CRAFT_SLOTS.length);
+    }, 2300);
+    return () => clearInterval(id);
+  }, []);
+
+  // Auto-advance bottom showreel preview frames
+  useEffect(() => {
+    if (!reelPlaying) return;
+    const id = setInterval(() => {
+      setReelIndex((prev) => (prev + 1) % reelProjects.length);
+    }, 3800);
+    return () => clearInterval(id);
+  }, [reelPlaying, reelProjects.length]);
+
+  // Track subtle hero scroll zoom ("Scrolling into the galaxy's core")
+  useEffect(() => {
+    const onScroll = () => {
+      const el = sectionRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const progress = Math.min(
+        Math.max(-rect.top / Math.max(window.innerHeight, 1), 0),
+        1
+      );
+      setScrollProgress(progress);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ x: nx, y: ny });
+    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+    setPointer({ x: nx, y: ny });
   };
+
+  const heroZoom = 1 + scrollProgress * 0.08;
+  const heroCopyOpacity = Math.max(0.22, 1 - scrollProgress * 0.85);
 
   return (
     <section
       id="top"
+      ref={sectionRef}
       data-theme="dark"
       data-section-theme="dark"
-      onMouseMove={handlePointerMove}
-      onMouseLeave={() => setTilt({ x: 0, y: 0 })}
-      className="relative min-h-[100svh] flex flex-col justify-between bg-[#0d0d0d] text-[#f1f2f3] overflow-hidden pt-24 sm:pt-28 pb-7 sm:pb-10"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={() => {
+        setPointer({ x: 0, y: 0 });
+        setHoveredProject(null);
+      }}
+      className="relative min-h-[100svh] text-[#f1f2f3] overflow-hidden pt-24 sm:pt-28 pb-12 sm:pb-16"
+      style={{
+        // Wellspin exact obsidian-to-slate horizon gradient (.v6-galaxy)
+        background:
+          "linear-gradient(#000000 0%, #010202 10%, #040506 20%, #080a0c 30%, #0c0f12 40%, #11161b 50%, #181d24 60%, #1f262f 70%, #27303b 80%, #2f3b48 90%, #3b4756 100%)",
+      }}
     >
-      {/* Autopilot Tilted Luminous Blurred Orbital Ellipse */}
-      <div className="ap-orbital-ellipse" aria-hidden="true" />
+      {/* Real-Time Interactive 3D Spiral Galaxy Canvas */}
+      <WellspinGalaxyCanvas
+        pointer={pointer}
+        scrollProgress={scrollProgress}
+        dimmed={Boolean(hoveredProject)}
+      />
 
-      {/* Subtle Ambient Pointer Glow */}
+      {/* Soft Radial Center Scrim for Razor-Sharp Typography Readability (.v6-scrim) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 transition-opacity duration-700"
+        className="pointer-events-none absolute top-[38%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(1400px,130vw)] h-[min(740px,80vh)]"
         style={{
-          background: `radial-gradient(620px circle at ${52 + tilt.x * 22}% ${
-            44 + tilt.y * 20
-          }%, rgba(60, 190, 105, 0.08), rgba(241, 242, 243, 0.035) 38%, transparent 72%)`,
+          background:
+            "radial-gradient(closest-side, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0.34) 48%, rgba(0,0,0,0) 100%)",
         }}
       />
 
-      {/* Top Row: Autopilot Lockup Column + Interactive Floating Showcase Stack */}
-      <div className="ap-container relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center py-6 sm:py-10">
-        {/* Left Copy Column (mirrors .home_hero_lockup) */}
-        <div className="lg:col-span-5 flex flex-col gap-5 sm:gap-6 max-w-[27rem]">
-          {/* Infinite Edge-Masked Craft Ticker Pill Marquee (mirrors .stocks_marquee_wrap) */}
-          <div className="ap-marquee-mask w-full max-w-[21rem] overflow-hidden py-0.5">
-            <div className="ap-marquee-track">
-              {[0, 1].map((dup) => (
-                <div key={dup} className="flex items-center gap-2 pr-2">
-                  {MARQUEE_CRAFT_TAGS.map((tag) => (
+      <div className="ap-container relative z-10 flex flex-col items-center">
+        {/* ================================================================
+            TOP STAGE: Centered Wellspin 3-Line Display Headline + Inline Slots
+            ================================================================ */}
+        <div
+          className="w-full min-h-[calc(100svh-12rem)] flex flex-col items-center justify-center text-center py-8 sm:py-12 transition-transform duration-150 will-change-transform"
+          style={{
+            transform: `scale(${heroZoom.toFixed(4)})`,
+            opacity: heroCopyOpacity,
+          }}
+        >
+          {/* Subtle Top Monospace Studio Identity Tag */}
+          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/[0.12] backdrop-blur-md mb-8 sm:mb-10">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#3cbe69] shadow-[0_0_8px_#3cbe69]" />
+            <span className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.12em] text-[#f1f2f3]/75">
+              Pritom Mondal · UI/UX, Web Dev &amp; HCI · Dhaka
+            </span>
+          </div>
+
+          {/* Monumental 3-Line Wellspin H1 with 2 Live Inline Circular Slots */}
+          <h1 className="flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 text-[clamp(2.55rem,7.2vw,6.85rem)] leading-[1.03] tracking-[-0.055em] font-normal text-[#f1f2f3] select-none">
+            {/* Line 1: "I spin up [SLOT 1: Live Kinetic Canvas]" */}
+            <span className="flex items-center justify-center gap-3 sm:gap-5 flex-wrap">
+              <span>I spin up</span>
+              <span
+                title="Interactive motion & 3D systems"
+                className="group relative inline-flex items-center justify-center w-[clamp(2.6rem,6.1vw,5.4rem)] h-[clamp(2.6rem,6.1vw,5.4rem)] rounded-full border-[1.5px] border-white/90 overflow-hidden bg-[#0c1016] shadow-[0_0_32px_rgba(148,184,224,0.28)] transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] hover:scale-110 shrink-0"
+              >
+                <SlotKineticCanvas />
+              </span>
+            </span>
+
+            {/* Line 2: "digital products" */}
+            <span className="flex items-center justify-center">
+              <span>digital products</span>
+            </span>
+
+            {/* Line 3: "[SLOT 2: Cycling Craft Emblem] & visual systems." */}
+            <span className="flex items-center justify-center gap-3 sm:gap-5 flex-wrap">
+              <button
+                type="button"
+                onClick={() =>
+                  setSlotIndex((prev) => (prev + 1) % CRAFT_SLOTS.length)
+                }
+                aria-label={`Craft focus: ${CRAFT_SLOTS[slotIndex].label}. Click to cycle.`}
+                title={`${CRAFT_SLOTS[slotIndex].label} — click to cycle`}
+                className="relative inline-flex items-center justify-center w-[clamp(2.6rem,6.1vw,5.4rem)] h-[clamp(2.6rem,6.1vw,5.4rem)] rounded-full border-[1.5px] border-white/90 overflow-hidden bg-[#0e131b]/95 shadow-[0_0_32px_rgba(255,255,255,0.2)] transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] hover:scale-110 cursor-pointer shrink-0"
+              >
+                {CRAFT_SLOTS.map((slot, idx) => {
+                  const Icon = slot.icon;
+                  const isActive = idx === slotIndex;
+                  return (
                     <span
-                      key={`${dup}-${tag}`}
-                      className="inline-flex items-center h-[1.5rem] px-2.5 rounded-full bg-[#f1f2f30c] text-[#f1f2f3]/65 ap-body-xs uppercase tracking-[0.04em] border border-white/[0.06]"
+                      key={slot.id}
+                      className={cn(
+                        "absolute inset-0 flex items-center justify-center transition-all duration-500 ease-[cubic-bezier(0.19,1,0.22,1)]",
+                        isActive
+                          ? "opacity-100 translate-y-0 scale-100 blur-0"
+                          : "opacity-0 translate-y-6 scale-75 blur-[4px] pointer-events-none"
+                      )}
                     >
-                      {tag}
+                      <Icon
+                        className="w-[46%] h-[46%]"
+                        style={{ color: slot.tint }}
+                        strokeWidth={1.7}
+                      />
                     </span>
-                  ))}
+                  );
+                })}
+              </button>
+              <span>&amp; visual systems.</span>
+            </span>
+          </h1>
+
+          {/* Floating Project Preview Card (Wellspin .v6-pv hover reveal) */}
+          <div className="relative w-full max-w-[42rem] mt-8 sm:mt-10">
+            {hoveredProject && (
+              <div className="hidden md:flex pointer-events-none absolute -top-44 left-1/2 -translate-x-1/2 z-30 items-center gap-3 p-2.5 rounded-2xl bg-[#0d1117]/92 border border-white/15 backdrop-blur-xl shadow-[0_30px_80px_rgba(0,0,0,0.7)] animate-in fade-in zoom-in-95 duration-200">
+                <img
+                  src={hoveredProject.cover}
+                  alt={hoveredProject.title}
+                  className="w-40 h-24 rounded-xl object-cover object-top"
+                />
+                <div className="pr-3 text-left max-w-[14rem]">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#3cbe69] block">
+                    click to inspect ↗
+                  </span>
+                  <p className="ap-body-sm text-[#f1f2f3] mt-1">
+                    {hoveredProject.title}
+                  </p>
+                  <p className="ap-body-xs text-[#f1f2f3]/55 mt-0.5">
+                    {hoveredProject.categoryLabel} · {hoveredProject.year}
+                  </p>
                 </div>
-              ))}
+              </div>
+            )}
+
+            {/* Wellspin Exact 3-Line Centered Editorial Lede (.v6-lede) */}
+            <div className="ap-body-lg text-[#f1f2f3]/68 leading-[1.55] space-y-0.5">
+              <p>
+                I design interfaces, brands and interactive web experiences
+              </p>
+              <p>
+                bridging HCI research, product design and engineering from Dhaka,
+              </p>
+              <p className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 pt-0.5">
+                <span>including</span>
+                {reelProjects.slice(0, 4).map((proj, idx, arr) => (
+                  <React.Fragment key={proj.id}>
+                    <Link
+                      href={`/works/${getProjectSlug(proj.id)}`}
+                      onMouseEnter={() => setHoveredProject(proj)}
+                      onMouseLeave={() => setHoveredProject(null)}
+                      className="text-[#f1f2f3] underline decoration-white/30 underline-offset-4 hover:decoration-[#3cbe69] hover:text-[#3cbe69] transition-colors"
+                    >
+                      {proj.title.split(" - ")[0]}
+                    </Link>
+                    {idx < arr.length - 1 ? <span>,</span> : <span>and more.</span>}
+                  </React.Fragment>
+                ))}
+              </p>
             </div>
           </div>
 
-          {/* Editorial H4 Headline */}
-          <SplitReveal
-            as="h4"
-            immediate
-            delayMs={120}
-            staggerMs={42}
-            text="Human-centered interfaces, engineered to scale."
-            className="ap-h4 text-[#f1f2f3]"
-          />
-
-          {/* Body Large Muted */}
-          <p className="ap-body-lg text-[#f1f2f3]/60 max-w-[24rem]">
-            UI/UX Designer, Web Developer &amp; HCI Researcher based in Dhaka,
-            Bangladesh. Founder of PGXR Studio &amp; CSE undergrad at BRAC
-            University.
-          </p>
-
-          {/* Action Row */}
-          <div className="flex flex-wrap items-center gap-3 pt-1">
+          {/* Primary Action Row */}
+          <div className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-3">
             <RollButton href="#work" variant="solid-light" size="md">
-              Explore Work
+              Selected Works
             </RollButton>
             <RollButton
               href={SOCIAL_LINKS.resume}
@@ -108,117 +306,95 @@ export function HeroSection({ onSelectProject }: HeroSectionProps) {
           </div>
         </div>
 
-        {/* Right Floating 3D-Angled Visual Showcase (mirrors Autopilot's angled floating charts/cards) */}
-        <div className="lg:col-span-7 relative flex items-center justify-center lg:justify-end min-h-[290px] sm:min-h-[380px]">
-          <div
-            className="relative w-full max-w-[39rem] aspect-[16/10] transition-transform duration-500 ease-out"
-            style={{
-              transform: `perspective(1200px) rotateY(${tilt.x * 7 - 5}deg) rotateX(${
-                -tilt.y * 6 + 3
-              }deg)`,
-            }}
-          >
-            {/* Background Angled Glass Card 1 */}
-            {showcaseProjects[2] && (
+        {/* ================================================================
+            BOTTOM CINEMATIC SHOWREEL FRAME (Wellspin .v6-media homage)
+            ================================================================ */}
+        <div className="w-full max-w-[1320px] mt-4 sm:mt-8">
+          <div className="ap-iridescent relative w-full aspect-[16/9] max-h-[680px] rounded-[1.25rem] sm:rounded-[1.75rem] overflow-hidden bg-[#12161c] shadow-[0_40px_120px_rgba(0,0,0,0.68)] [--iridescent-color:#f1f2f3]">
+            {/* Cross-Fading Real Flagship Work Frames */}
+            {reelProjects.map((proj, idx) => {
+              const isActive = idx === reelIndex;
+              return (
+                <button
+                  key={proj.id}
+                  type="button"
+                  onClick={() => onSelectProject(proj)}
+                  className={cn(
+                    "absolute inset-0 w-full h-full transition-all duration-1000 ease-[cubic-bezier(0.19,1,0.22,1)] cursor-pointer text-left",
+                    isActive
+                      ? "opacity-100 scale-100 z-10"
+                      : "opacity-0 scale-[1.04] pointer-events-none z-0"
+                  )}
+                >
+                  <img
+                    src={proj.cover}
+                    alt={proj.title}
+                    className="w-full h-full object-cover object-top"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-black/30" />
+                </button>
+              );
+            })}
+
+            {/* Top-Center Wellspin Showreel Control Pill (.v6-reel-btn) */}
+            <div className="absolute top-4 sm:top-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => onSelectProject(showcaseProjects[2])}
-                className="hidden sm:block ap-iridescent group absolute -top-5 -right-2 w-[54%] aspect-[16/10] rounded-[1.25rem] overflow-hidden bg-[#181818]/80 shadow-[0_30px_70px_rgba(0,0,0,0.55)] transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] hover:-translate-y-2 cursor-pointer text-left"
-                style={{ transform: "rotate(4.5deg)" }}
+                onClick={() => setReelPlaying((p) => !p)}
+                aria-label={reelPlaying ? "Pause showreel" : "Play showreel"}
+                className="ap-iridescent h-9 px-4 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md text-[#f1f2f3] font-mono text-xs inline-flex items-center gap-2 transition-colors cursor-pointer [--iridescent-color:#f1f2f3]"
               >
-                <img
-                  src={showcaseProjects[2].cover}
-                  alt={showcaseProjects[2].title}
-                  className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
-                />
-                <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-center justify-between">
-                  <span className="ap-body-xs text-[#f1f2f3]/90 truncate">
-                    {showcaseProjects[2].shortTitle}
-                  </span>
-                  <span className="ap-body-xs text-[#3cbe69]">2026</span>
-                </div>
+                {reelPlaying ? (
+                  <Pause className="w-3.5 h-3.5 text-[#3cbe69]" />
+                ) : (
+                  <Play className="w-3.5 h-3.5 text-[#3cbe69]" />
+                )}
+                <span>
+                  showreel / 0{reelIndex + 1}:0{reelProjects.length}
+                </span>
               </button>
-            )}
+            </div>
 
-            {/* Main Center Translucent Angled Portal Card */}
-            {showcaseProjects[0] && (
-              <button
-                type="button"
-                onClick={() => onSelectProject(showcaseProjects[0])}
-                className="ap-iridescent group absolute inset-y-4 left-0 sm:left-4 w-[88%] sm:w-[76%] rounded-[1.5rem] overflow-hidden bg-[#161616]/90 shadow-[0_36px_90px_rgba(0,0,0,0.68)] transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] hover:scale-[1.015] cursor-pointer text-left"
-                style={{ transform: "rotate(-1.5deg)" }}
-              >
-                <img
-                  src={showcaseProjects[0].cover}
-                  alt={showcaseProjects[0].title}
-                  className="w-full h-full object-cover object-top group-hover:scale-[1.04] transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d0d]/90 via-transparent to-[#0d0d0d]/25" />
-                <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md ap-body-xs text-[#f1f2f3]/90 border border-white/10">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#3cbe69]" />
-                    Featured Case Study
-                  </span>
-                  <span className="px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md ap-body-xs text-[#f1f2f3]/75 border border-white/10">
-                    UI/UX · 2026
-                  </span>
-                </div>
-                <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
-                  <div>
-                    <p className="ap-body-xs text-[#f1f2f3]/60 uppercase tracking-[0.06em]">
-                      Fintech Platform
-                    </p>
-                    <p className="ap-h5 text-[#f1f2f3]">
-                      {showcaseProjects[0].title}
-                    </p>
-                  </div>
-                  <span className="ap-iridescent w-9 h-9 rounded-full bg-[#f1f2f3]/10 backdrop-blur-md flex items-center justify-center text-[#f1f2f3] group-hover:bg-[#f1f2f3] group-hover:text-[#0d0d0d] transition-colors">
-                    <ArrowDownRight className="w-4 h-4 -rotate-90" />
-                  </span>
-                </div>
-              </button>
-            )}
+            {/* Bottom Overlay Info + Slide Switcher */}
+            <div className="absolute inset-x-0 bottom-0 z-20 p-5 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 pointer-events-none">
+              <div className="space-y-1.5">
+                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#3cbe69] block">
+                  {activeReel.categoryLabel} · {activeReel.year}
+                </span>
+                <p className="ap-h4 text-[#f1f2f3]">{activeReel.title}</p>
+              </div>
 
-            {/* Floating Live Metric Badge (Autopilot-inspired translucent telemetry pill) */}
-            <div className="ap-iridescent absolute -bottom-3 right-0 sm:right-6 px-4 py-3 rounded-2xl bg-[#181818]/85 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.55)] flex items-center gap-3.5">
-              <img
-                src={SOCIAL_LINKS.portrait}
-                alt="Pritom Mondal"
-                className="w-10 h-10 rounded-full object-cover border border-white/15"
-              />
-              <div>
+              <div className="flex items-center gap-3 pointer-events-auto">
                 <div className="flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#3cbe69]" />
-                  <span className="ap-body-xs text-[#3cbe69]">20+ Shipped Works</span>
+                  {reelProjects.map((proj, idx) => (
+                    <button
+                      key={proj.id}
+                      type="button"
+                      aria-label={`Jump showreel to ${proj.title}`}
+                      onClick={() => {
+                        setReelIndex(idx);
+                        setReelPlaying(false);
+                      }}
+                      className={cn(
+                        "h-1.5 rounded-full transition-all duration-300 cursor-pointer",
+                        idx === reelIndex
+                          ? "w-8 bg-[#f1f2f3]"
+                          : "w-2 bg-white/35 hover:bg-white/65"
+                      )}
+                    />
+                  ))}
                 </div>
-                <p className="ap-body-sm text-[#f1f2f3]">
-                  PGXR Studio · BRACU CSE
-                </p>
+
+                <Link
+                  href={`/works/${getProjectSlug(activeReel.id)}`}
+                  className="ap-iridescent h-9 px-3.5 rounded-full bg-[#f1f2f3] text-[#0d0d0d] hover:bg-[#dcdde0] ap-body-xs inline-flex items-center gap-1.5 transition-colors"
+                >
+                  <span>Case Study</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
               </div>
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* Bottom Monumental Autopilot H1 Wordmark (mirrors .home_hero_brand / .home_hero_title) */}
-      <div className="ap-container relative z-10 pt-4 sm:pt-6 border-t border-white/[0.08]">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <SplitReveal
-            as="h1"
-            immediate
-            delayMs={240}
-            staggerMs={80}
-            text="Pritom Mondal"
-            className="ap-h1 text-[#f1f2f3] tracking-[-0.06em]"
-          />
-
-          <a
-            href="#process"
-            className="group inline-flex items-center gap-2 ap-body-xs text-[#f1f2f3]/50 hover:text-[#f1f2f3] transition-colors pb-2 shrink-0"
-          >
-            <span>Scroll to explore</span>
-            <ArrowDownRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-y-0.5 group-hover:translate-x-0.5" />
-          </a>
         </div>
       </div>
     </section>

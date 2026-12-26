@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Shuffle } from "lucide-react";
 import {
   FEATURED_PROJECT_IDS,
@@ -8,12 +9,9 @@ import {
   PortfolioProject,
   ProjectCategory,
 } from "@/data/portfolio";
+import { getProjectSlug } from "@/data/caseStudies";
 import { EyebrowPill, RollButton, SplitReveal } from "./MotionPrimitives";
 import { cn } from "@/lib/utils";
-
-interface WorkShowcaseSectionProps {
-  onSelectProject: (project: PortfolioProject) => void;
-}
 
 const FILTER_TABS: { id: ProjectCategory; label: string }[] = [
   { id: "all", label: "All Work" },
@@ -22,9 +20,7 @@ const FILTER_TABS: { id: ProjectCategory; label: string }[] = [
   { id: "event", label: "Event Branding" },
 ];
 
-export function WorkShowcaseSection({
-  onSelectProject,
-}: WorkShowcaseSectionProps) {
+export function WorkShowcaseSection() {
   const featuredProjects = useMemo(
     () =>
       FEATURED_PROJECT_IDS.map((id) =>
@@ -40,6 +36,7 @@ export function WorkShowcaseSection({
 
   const activeSpotlight =
     featuredProjects[spotlightIdx] ?? PORTFOLIO_PROJECTS[0];
+  const activeSpotlightHref = `/works/${getProjectSlug(activeSpotlight.id)}`;
 
   const displayedProjects = useMemo(() => {
     if (activeFilter === "all") return orderedProjects;
@@ -88,10 +85,9 @@ export function WorkShowcaseSection({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
             {/* Left Large Preview Frame with Autopilot Glass Controls */}
             <div className="lg:col-span-7 relative rounded-[1.25rem] overflow-hidden bg-[#0d0d0d] min-h-[260px] sm:min-h-[420px] group">
-              <button
-                type="button"
-                onClick={() => onSelectProject(activeSpotlight)}
-                className="block w-full h-full cursor-pointer text-left"
+              <Link
+                href={activeSpotlightHref}
+                className="block w-full h-full"
               >
                 <img
                   key={activeSpotlight.id}
@@ -99,7 +95,7 @@ export function WorkShowcaseSection({
                   alt={activeSpotlight.title}
                   className="w-full h-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-[1.03] animate-in fade-in duration-500"
                 />
-              </button>
+              </Link>
 
               {/* Bottom Glass Control Bar (.performers_video_controls) */}
               <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 bg-gradient-to-t from-black/80 via-black/35 to-transparent flex items-center justify-between gap-4">
@@ -195,10 +191,10 @@ export function WorkShowcaseSection({
                 </div>
                 <div className="py-3.5 flex items-center justify-between gap-4">
                   <span className="ap-body-sm text-[#0d0d0d]/50">
-                    Case Study Screens
+                    Case Study Breakdown
                   </span>
                   <span className="ap-body-sm text-[#0d0d0d] tabular-nums">
-                    {activeSpotlight.imageCount}{" "}
+                    8 Chapters · {activeSpotlight.imageCount}{" "}
                     {activeSpotlight.imageCount === 1 ? "Asset" : "Assets"}
                   </span>
                 </div>
@@ -207,14 +203,14 @@ export function WorkShowcaseSection({
               {/* Spotlight CTA */}
               <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
                 <span className="ap-body-sm text-[#0d0d0d]/55">
-                  Want to see every screen?
+                  Explore the full breakdown
                 </span>
                 <RollButton
-                  onClick={() => onSelectProject(activeSpotlight)}
+                  href={activeSpotlightHref}
                   variant="solid-dark"
                   size="md"
                 >
-                  Open Case Study
+                  Read Case Study
                 </RollButton>
               </div>
             </div>
@@ -266,25 +262,20 @@ export function WorkShowcaseSection({
             </button>
           </div>
 
-          {/* Editorial Masonry-Inspired Grid of All 20 Real Projects */}
+          {/* Editorial Masonry-Inspired Grid of All 20 Real Projects (Direct /works/[slug] Links) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-5 sm:gap-6">
             {displayedProjects.map((project, index) => {
-              const colSpanClass =
-                activeFilter === "all"
-                  ? project.isWide
-                    ? "lg:col-span-6"
-                    : "lg:col-span-4"
-                  : project.isWide
-                    ? "lg:col-span-6"
-                    : "lg:col-span-4";
+              const colSpanClass = project.isWide
+                ? "lg:col-span-6"
+                : "lg:col-span-4";
+              const href = `/works/${getProjectSlug(project.id)}`;
 
               return (
-                <button
+                <Link
                   key={`${project.id}-${index}`}
-                  type="button"
-                  onClick={() => onSelectProject(project)}
+                  href={href}
                   className={cn(
-                    "group ap-iridescent relative rounded-[1.35rem] overflow-hidden bg-[#f1f2f3] text-left transition-all duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] hover:-translate-y-1 hover:shadow-[0_26px_60px_rgba(0,0,0,0.12)] cursor-pointer flex flex-col [--iridescent-color:#0d0d0d]",
+                    "group ap-iridescent relative rounded-[1.35rem] overflow-hidden bg-[#f1f2f3] text-left transition-all duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] hover:-translate-y-1 hover:shadow-[0_26px_60px_rgba(0,0,0,0.12)] flex flex-col [--iridescent-color:#0d0d0d]",
                     colSpanClass
                   )}
                 >
@@ -329,7 +320,7 @@ export function WorkShowcaseSection({
                       </span>
                     </div>
                   </div>
-                </button>
+                </Link>
               );
             })}
           </div>

@@ -1,7 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
+import { useRouter } from "next/navigation";
 import { PortfolioProject } from "@/data/portfolio";
+import { getProjectSlug } from "@/data/caseStudies";
 import { Preloader } from "./Preloader";
 import { FloatingHeader } from "./FloatingHeader";
 import { HeroSection } from "./HeroSection";
@@ -11,11 +13,13 @@ import { WorkShowcaseSection } from "./WorkShowcaseSection";
 import { StatsAndHonorsSection } from "./StatsAndHonorsSection";
 import { FaqSection } from "./FaqSection";
 import { FooterContactSection } from "./FooterContactSection";
-import { ProjectModal } from "./ProjectModal";
 
 export function PritomPortfolioPage() {
-  const [selectedProject, setSelectedProject] =
-    useState<PortfolioProject | null>(null);
+  const router = useRouter();
+
+  const handleOpenProject = (project: PortfolioProject) => {
+    router.push(`/works/${getProjectSlug(project.id)}`);
+  };
 
   return (
     <div className="relative min-h-screen w-full">
@@ -23,21 +27,15 @@ export function PritomPortfolioPage() {
       <FloatingHeader />
 
       <main>
-        <HeroSection onSelectProject={setSelectedProject} />
-        <ProcessStepsSection onSelectProject={setSelectedProject} />
+        <HeroSection onSelectProject={handleOpenProject} />
+        <ProcessStepsSection onSelectProject={handleOpenProject} />
         <AboutContrastSection />
-        <WorkShowcaseSection onSelectProject={setSelectedProject} />
+        <WorkShowcaseSection />
         <StatsAndHonorsSection />
         <FaqSection />
       </main>
 
       <FooterContactSection />
-
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-        onSelectProject={setSelectedProject}
-      />
     </div>
   );
 }

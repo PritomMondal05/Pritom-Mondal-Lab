@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -191,6 +192,14 @@ export function RollButton({
   );
 
   if (href) {
+    const isInternal = href.startsWith("/") && !external;
+    if (isInternal) {
+      return (
+        <Link href={href} onClick={onClick} className={sharedClasses}>
+          {inner}
+        </Link>
+      );
+    }
     return (
       <a
         href={href}
