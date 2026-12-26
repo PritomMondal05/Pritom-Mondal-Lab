@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { PORTFOLIO_PROJECTS, ProjectCategory } from "@/data/portfolio";
 import { getProjectSlug } from "@/data/caseStudies";
@@ -48,10 +48,10 @@ export function HomeWorkSection() {
     PORTFOLIO_PROJECTS.find((p) => p.id === "project-event-cndb2026") ??
     PORTFOLIO_PROJECTS[1];
 
-  const categoryProjects = useMemo(() => {
-    if (activeCategory === "all") return PORTFOLIO_PROJECTS;
-    return PORTFOLIO_PROJECTS.filter((p) => p.category === activeCategory);
-  }, [activeCategory]);
+  const categoryProjects =
+    activeCategory === "all"
+      ? PORTFOLIO_PROJECTS
+      : PORTFOLIO_PROJECTS.filter((p) => p.category === activeCategory);
 
   const activeFilterLabel =
     FILTERS.find((f) => f.id === activeCategory)?.label ?? "All";
@@ -63,56 +63,46 @@ export function HomeWorkSection() {
     <section className="px-4 py-16 md:py-24 border-t border-gray-100">
       <div className="max-w-5xl mx-auto">
         <FadeUp>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-2 gap-y-4 mb-6 md:mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 items-baseline gap-x-2 gap-y-4 mb-6 md:mb-8">
             <p className="md:sticky md:self-start md:top-20 as-lg text-black">
               Work
             </p>
-            <div>
-              <p className="as-sm leading-relaxed text-gray-500">
-                A selection of {PORTFOLIO_PROJECTS.length} projects across
-                product interfaces, web portals, event branding, and social
-                campaigns, built for teams and communities that care about
-                craft.
-              </p>
-
-              {/* Category Filter Bar + View All Link */}
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-                <div
-                  role="tablist"
-                  aria-label="Filter projects by category"
-                  className="flex flex-wrap items-center gap-4"
-                >
-                  {FILTERS.map((f) => {
-                    const isActive = activeCategory === f.id;
-                    return (
-                      <button
-                        key={f.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={isActive}
-                        onClick={() => setActiveCategory(f.id)}
-                        className={cn(
-                          "as-sm transition-colors cursor-pointer",
-                          isActive
-                            ? "text-[#111111] underline underline-offset-4"
-                            : "text-gray-400 hover:text-[#111111]"
-                        )}
-                      >
-                        {f.label}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <Link
-                  href={viewAllHref}
-                  className="as-xs underline underline-offset-4 text-gray-400 hover:text-[#111111] transition-colors"
-                >
-                  {activeCategory === "all"
-                    ? `View all ${PORTFOLIO_PROJECTS.length} projects`
-                    : `View all ${categoryProjects.length} ${activeFilterLabel}`}
-                </Link>
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div
+                role="tablist"
+                aria-label="Filter projects by category"
+                className="flex flex-wrap items-center gap-4"
+              >
+                {FILTERS.map((f) => {
+                  const isActive = activeCategory === f.id;
+                  return (
+                    <button
+                      key={f.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActiveCategory(f.id)}
+                      className={cn(
+                        "as-sm transition-colors cursor-pointer",
+                        isActive
+                          ? "text-[#111111] underline underline-offset-4"
+                          : "text-gray-400 hover:text-[#111111]"
+                      )}
+                    >
+                      {f.label}
+                    </button>
+                  );
+                })}
               </div>
+
+              <Link
+                href={viewAllHref}
+                className="as-xs underline underline-offset-4 text-gray-400 hover:text-[#111111] transition-colors"
+              >
+                {activeCategory === "all"
+                  ? `View all ${PORTFOLIO_PROJECTS.length} projects`
+                  : `View all ${categoryProjects.length} ${activeFilterLabel}`}
+              </Link>
             </div>
           </div>
 
