@@ -70,20 +70,17 @@ export function SiteHeader() {
     <>
       {/* Primary Static Header (Exact arturospatino.com layout with Pritom signature logo) */}
       <header className="px-4 py-4 border-b border-gray-100 bg-white">
-        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 items-start md:items-end justify-between gap-4">
+        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 items-start md:items-center justify-between gap-4">
           <Link
             href="/"
             aria-label="Pritom Mondal — Home"
-            className="flex items-end gap-3 w-fit group transition-opacity hover:opacity-75"
+            className="w-fit group transition-opacity hover:opacity-75"
           >
             <img
               src={SOCIAL_LINKS.logo}
               alt="Pritom Mondal Logo"
               className="h-11 md:h-13 w-auto object-contain block"
             />
-            <span className="block as-xs text-gray-400 pb-1">
-              — Dhaka, BD
-            </span>
           </Link>
           <div className="md:justify-end flex">{renderNav()}</div>
         </div>
